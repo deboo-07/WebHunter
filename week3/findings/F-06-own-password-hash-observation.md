@@ -22,7 +22,7 @@ Because the caller can only retrieve its own hash in the tested flow and already
 
 The `Cookie: token=<token>` header is required. With `Authorization: Bearer <token>` alone, GET /rest/user/whoami returned 200 with `{"user":{}}` — an empty user object. With the Cookie token added, the same request returned the user fields above. The original finding file did not state this; without it the test is not reproducible.
 
-Evidence: `evidence/F-06/password-field-redacted.png` (sanitized summary card, hash value [REDACTED]) and `evidence/F-06/reproduction.json` (booleans only — no hash, token, or account identifier stored).
+Evidence: `../evidence/F-06/password-field-redacted.png` (sanitized summary card, hash value [REDACTED]) and `../evidence/F-06/reproduction.json` (booleans only — no hash, token, or account identifier stored).
 
 ## Recommended improvement
 

@@ -19,11 +19,11 @@ The search page renders the q parameter as HTML. A harmless local marker execute
 3. Observe the marker and the test result showing that the token is readable.
 4. Clear localStorage and the browser token cookie, then replay the in-memory token to the local whoami endpoint; it still returned HTTP 200 for the same synthetic account.
 
-Evidence: ../evidence/F-03/dom-xss-executed.png, ../../week3/evidence/F-07/xss-session-chain.png, and ../../week3/evidence/F-07/session-replay.json. The token value is not in any evidence file.
+Evidence: `../evidence/F-03/dom-xss-executed.png`, `../evidence/input-class-validation.json`, `../../week3/evidence/F-07/xss-session-chain.png`, and `../../week3/evidence/F-07/session-replay.json`. The screenshot shows the rendered marker; the sanitized JSON summary records the reported browser execution and token-read check. No raw browser console or DOM trace was retained, and no token value is in the evidence files.
 
 ## Impact demonstrated
 
-An attacker who can persuade a logged-in user to open a crafted search URL can execute script in the app origin. The local proof showed the script can read the bearer token and that the old token remains accepted after client-side storage is cleared. No token exfiltration was attempted. The local app's signing code configures a six-hour expiry; the test did not wait six hours.
+An attacker who can persuade a logged-in user to open a crafted search URL can execute script in the app origin. The sanitized test record reports that the script could read the bearer token. After browser-side copies were cleared, the test harness manually resent the retained token in both the Authorization and Cookie headers; the API returned the synthetic account's email field. No token exfiltration was attempted, no application logout endpoint was tested, and the source-reported six-hour expiry was not awaited; the exact source commit is not recorded.
 
 ## CVSS v4.0
 

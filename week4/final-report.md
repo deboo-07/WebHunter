@@ -53,7 +53,7 @@ On 2026-11-28, F-01's unsupported-route error and F-02's login bypass were repro
 | F-04 | Authenticated profile image SSRF behavior; impact unverified | Not scored | Open | No post-fix retest |
 | F-05 | Cross-account basket read (BOLA) | 6.9 Medium | Open | No post-fix retest |
 
-Two additional behaviors are documented as observations, not scored findings: a stack trace on an unsupported route in the local development configuration (F-01) and the ability of an authenticated account to request its own password hash (F-06). F-07 records the session replay evidence supporting the XSS chain; it is not scored separately.
+Three additional behaviors are documented as observations, not scored findings: a stack trace on an unsupported route in the local development configuration (F-01), the ability of an authenticated account to request its own password hash (F-06), and a directory index visible at `/ftp/` in the local lab (F-08). F-07 records the session replay evidence supporting the XSS chain; it is not scored separately.
 
 ## 5. Findings
 
@@ -83,11 +83,11 @@ Two additional behaviors are documented as observations, not scored findings: a 
 **Location:** search route query parameter q  
 **Status:** Confirmed in the local training app; open; not retested.
 
-**Description and proof.** The search page renders q as HTML. A harmless marker executed in the browser. With a synthetic account logged in, the script could read the token from localStorage. After the browser's local token and cookie were cleared, replaying the in-memory token returned HTTP 200 for the same synthetic account. No token was transmitted or written to the report.
+**Description and proof.** The search page renders q as HTML. A harmless marker executed in the browser. With a synthetic account logged in, the script could read the token from localStorage. After the browser's local token and cookie copies were cleared, the test harness manually resent the retained token in both the Authorization and Cookie headers; the request returned HTTP 200 for the same synthetic account. No token was exfiltrated or written to the report. No application logout endpoint was tested.
 
-**Impact.** A crafted link opened by a logged-in user can run script in the app origin. The local proof demonstrates token readability and authenticated replay. The tested response exposed only the synthetic account's email field; the test did not wait for the configured six-hour token expiry.
+**Impact.** A crafted link opened by a logged-in user can run script in the app origin. The local proof demonstrates token readability and that the retained token was accepted when manually replayed. The tested response exposed only the synthetic account's email field; the test did not wait for token expiry or test an application logout endpoint.
 
-**Evidence.** [XSS browser screenshot](../week2/evidence/F-03/dom-xss-executed.png), [sanitized session-chain screenshot](../week3/evidence/F-07/xss-session-chain.png), and [replay summary](../week3/evidence/F-07/session-replay.json).
+**Evidence.** [XSS browser screenshot](../week2/evidence/F-03/dom-xss-executed.png), [sanitized XSS test summary](../week2/evidence/input-class-validation.json), [sanitized session-chain screenshot](../week3/evidence/F-07/xss-session-chain.png), and [replay summary](../week3/evidence/F-07/session-replay.json). The screenshot shows the rendered marker; the JSON is a sanitized test summary, not a raw browser trace.
 
 **Remediation.** Render search input as text; remove unsafe HTML bypasses; apply context-appropriate encoding; reduce bearer-token exposure to page script; use an HttpOnly, Secure, SameSite cookie design with appropriate revocation/rotation; add a strict Content Security Policy as defense in depth.
 
@@ -140,9 +140,9 @@ The default whoami response omitted the password property. A synthetic authentic
 
 Evidence: [redacted field screenshot](../week3/evidence/F-06/password-field-redacted.png) and [sanitized reproduction record](../week3/evidence/F-06/reproduction.json).
 
-### F-07 — Client-side session clearing
+### F-07 — Retained-token replay after browser-side clearing
 
-The previously issued synthetic token remained accepted after the local browser token and cookie were cleared. This supports the F-03 chain and is not scored independently. The test did not wait for the six-hour expiry and no server-side revocation fix was attempted.
+The test cleared the browser's token copies, then manually resent the retained synthetic token in the Authorization and Cookie headers. The request remained accepted. No application logout endpoint was called, and the test did not wait for expiry. This supports the F-03 chain and is not scored independently.
 
 ### F-08 — Directory listing visible in the local lab
 On 27 November 2026, the local application's /ftp/ page displayed a directory index in an Incognito window. Burp recorded HTTP 200 for the index. The tester also opened legal.md. Access to the contents of the other listed files was not verified. The index discloses filenames. Disable directory indexing and explicitly publish only intended files. Retest pending.
@@ -166,7 +166,7 @@ The detailed test matrix is in [Week 2 test plan](../week2/test-plan.md); API ro
 
 ## 8. Attack chain
 
-The evidence-backed chain is: crafted search URL -> victim opens it while logged in -> DOM XSS reads the browser token -> the same token still authenticates after client-side clearing -> API returns an authenticated synthetic-account response. See [the chain diagram and evidence table](attack-chain.md). No token exfiltration was attempted.
+The evidence-backed chain is: crafted search URL -> victim opens it while logged in -> DOM XSS reads the browser token -> after browser-side copies are cleared, the retained token is manually resent in the Authorization and Cookie headers -> API returns an authenticated synthetic-account response. See [the chain diagram and evidence table](attack-chain.md). No token exfiltration was attempted.
 
 ## 9. Remediation and retest plan
 

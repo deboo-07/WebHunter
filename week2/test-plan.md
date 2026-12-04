@@ -49,5 +49,5 @@ Directory listing observed in the local lab. See [F-08 evidence](evidence/F-08/d
 | Security misconfiguration | Confirmed | Classification of F-08. |
 | LFI | Unconfirmed | Reviewed evidence does not establish file inclusion. |
 | Path traversal | Unconfirmed | Reviewed evidence does not establish traversal. |
-| CSRF | Inconclusive | Profile data changed. A browser-initiated cross-site change remains unverified. |
+| CSRF | Not run; outcome undetermined | No hostile browser-initiated cross-site state-change request was submitted. A normal profile update was observed, which does not establish CSRF behavior. |
 | Login rate limiting | Incomplete | One failed login returned HTTP 401. Behavior across repeated attempts remains undetermined. |

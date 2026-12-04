@@ -25,7 +25,7 @@ An authenticated customer can read another customer's basket when the object ide
 
 ## Evidence and false-positive checks
 
-Evidence: evidence/F-05/cross-account-basket.png and evidence/api-validation.json. Account B's basket was populated first; the response returned the same synthetic object with one product while using account A's token.
+Evidence: `../evidence/F-05/cross-account-basket.png` and `../evidence/api-validation.json`. Account B's basket was populated first; the response returned the same synthetic object with one product while using account A's token.
 
 ## Remediation
 

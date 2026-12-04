@@ -2,7 +2,7 @@
 
 ## Completed
 
-- Final report in Markdown and PDF.
+- Detailed final report in Markdown, plus a separate four-page summary PDF in the repository root.
 - Evidence-backed XSS-to-session-replay chain.
 - Three scored findings with CVSS v4.0 vectors and remediation; F-04 server-side request behavior is confirmed but unscored because impact was not demonstrated.
 - Sanitized evidence screenshots, API records, and supporting observations.
@@ -16,6 +16,7 @@ NOT RETESTED — no fix was applied to the local training build. The checklist r
 ## Links
 
 - [Final report — PDF](../DEPI_Assessment_Professional.pdf)
+- [English discussion guide — PDF](../WebHunter_Discussion_Guide_EN.pdf)
 - [Final report — Markdown](final-report.md)
 - [Executive summary](executive-summary.md)
 - [Attack chain and evidence table](attack-chain.md)

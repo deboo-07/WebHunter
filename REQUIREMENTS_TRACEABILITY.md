@@ -1,6 +1,6 @@
 # Requirements traceability
 
-The attached screenshot is treated as the coursework rubric. Its tasks are requirements to assess, not authorization to test public hosts. Active testing in this pack was limited to localhost.
+This matrix traces the four-week coursework requirements recorded by the team. The original rubric image is not included in this repository, so confirm this mapping against the course handout before final submission. Requirements are not authorization to test public hosts; active testing in this pack was limited to localhost.
 
 ## Week 1 — Web fundamentals and Burp setup
 
@@ -21,7 +21,7 @@ The attached screenshot is treated as the coursework rubric. Its tasks are requi
 |---|---|---|
 | SQL injection | CONFIRMED | F-02; sanitized API reproduction and UI screenshot. |
 | XSS | CONFIRMED | F-03; browser execution screenshot; token-read chain in week3/F-07. |
-| CSRF | NOT RUN | No browser-backed cross-site state-change proof. |
+| CSRF | NOT RUN; OUTCOME UNDETERMINED | No hostile browser-backed cross-site state-change request was submitted. A normal profile update does not establish CSRF behavior. |
 | SSRF | REQUEST BEHAVIOR CONFIRMED; IMPACT UNVERIFIED | F-04; loopback mock sink only; no sensitive/internal service queried; no CVSS Base score assigned. |
 | File upload | CHECKED, NO FINDING | Harmless .txt accepted, but no persistence or execution impact observed. |
 | Path traversal | CHECKED, NO FINDING ESTABLISHED | One encoded traversal returned 403; no data returned. |
@@ -66,4 +66,4 @@ The attached screenshot is treated as the coursework rubric. Its tasks are requi
 
 ## Overall handoff
 
-This pack is ready as a local-lab coursework submission with explicit gaps labeled. A Burp native project, full class coverage, public-host authorization, and retest evidence remain pending.
+This pack is organized as a local-lab coursework submission with explicit gaps labeled. Confirm the matrix against the course handout. A Burp native project (if required), full class coverage, verified environment identity, and post-fix retest evidence remain pending; no public-host authorization is claimed.

@@ -21,7 +21,7 @@ No claim is made about the public Heroku host. No active payload was sent to tha
 - Medium: 2
 - Low: 0
 - Unscored confirmed behavior: 1 (F-04, loopback request proof; impact unverified)
-- Informational observations: 2 (verbose development error response; authenticated user can request their own password hash)
+- Informational observations: 3 (verbose development error response; authenticated user can request their own password hash; local `/ftp/` directory index)
 
 ## Recommended actions
 
