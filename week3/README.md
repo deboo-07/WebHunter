@@ -8,7 +8,7 @@ Tests used two synthetic customer accounts and a separate synthetic account for 
 |---|---|---|
 | SQLi broken authentication | Confirmed in Week 2 as F-02 | ../week2/evidence/F-02/ |
 | JWT storage and XSS readability | Confirmed as part of F-03 chain | evidence/F-07/ |
-| Client-side logout / old-token replay | Old token returned HTTP 200 after local storage and cookie were cleared; value not saved | evidence/F-07/ |
+| Browser-side clearing / retained-token replay | Retained token, manually resent in the Authorization and Cookie headers, returned HTTP 200 after browser copies were cleared; no app logout endpoint was tested | evidence/F-07/ |
 | Basket object authorization | Account A read account B's populated synthetic basket; read-only | evidence/F-05/ |
 | Own password hash field | Explicit request returned the authenticated user's hash; no cross-user data; recorded as an observation only | evidence/F-06/ |
 | Rate limiting | No throttling threshold established; only a few low-volume login attempts | NOT RUN / INCONCLUSIVE |

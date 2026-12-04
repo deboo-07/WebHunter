@@ -13,12 +13,12 @@
 |---|---|---|
 | Broken authentication | SQL injection login bypass confirmed as F-02; baseline 401 vs injected 200 | ../week2/evidence/F-02/ |
 | Token storage and XSS | Same-origin XSS could read synthetic session token from localStorage | evidence/F-07/xss-session-chain.png |
-| Token replay after client-side clearing | Old token still returned HTTP 200 after browser token/cookie clearing | evidence/F-07/session-replay.json; token value omitted |
+| Retained-token replay after browser-side clearing | Retained token, manually resent in Authorization and Cookie headers, returned HTTP 200 after browser copies were cleared; no app logout endpoint was tested | evidence/F-07/session-replay.json; token value omitted |
 | Basket BOLA | Account A read account B's populated synthetic basket; read-only | evidence/F-05/cross-account-basket.png |
 | Excessive field request | Default whoami omitted password; explicit fields=password returned own hash only | evidence/F-06/password-field-redacted.png |
 | JWT signature tampering | Not tested | — |
 | Session fixation | Not tested | — |
-| Token expiration | Expiration not awaited; source indicates six-hour expiry | — |
+| Token expiration | Expiration not awaited; the source snapshot referenced in assessment notes indicates six hours, but its commit was not recorded | — |
 | Rate limiting | Only a few low-volume requests; threshold not established | Inconclusive |
 | Business logic | Not comprehensively tested | Not run |
 

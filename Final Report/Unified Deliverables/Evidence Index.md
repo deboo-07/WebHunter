@@ -5,7 +5,7 @@ The canonical index is [week4/evidence/README.md](../../week4/evidence/README.md
 | Finding / item | Primary evidence | Evidence type and boundary |
 |---|---|---|
 | F-02 | `week2/evidence/F-02/reproduction.json`; `sql-injection-login.png` | Sanitized API comparison plus application screenshot. JWT values were not recorded. |
-| F-03 | `week2/evidence/F-03/dom-xss-executed.png` | Browser screenshot showing harmless marker execution. |
+| F-03 | `week2/evidence/F-03/dom-xss-executed.png`; `week2/evidence/input-class-validation.json` | Screenshot shows the rendered marker; sanitized summary records browser execution and token-read checks. No raw browser trace was retained. |
 | F-04 | `week2/evidence/F-04/controlled-local-sink.png` | Controlled sink screenshot; one localhost request only. |
 | F-05 | `week3/evidence/F-05/cross-account-basket.png`; `week3/evidence/api-validation.json` | Sanitized summary derived from the API response; one synthetic product row. |
 | F-06 | `week3/evidence/F-06/password-field-redacted.png`; `reproduction.json` | Redacted own-account field summary; no other user's hash requested. |

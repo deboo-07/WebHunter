@@ -21,7 +21,8 @@ The search page sends untrusted query text to an HTML-rendering sink through an 
 
 ## Evidence
 
-- [dom-xss-executed.png](evidence/F-03/dom-xss-executed.png): the browser screenshot. It shows the marker executing; it does not contain the token value.
+- [dom-xss-executed.png](evidence/F-03/dom-xss-executed.png): browser screenshot showing the rendered marker; by itself it is not a raw execution trace and contains no token value.
+- [input-class-validation.json](evidence/input-class-validation.json): sanitized test summary recording marker execution and token-read checks; it is a summary, not a raw browser capture.
 - [session-replay.json](../week3/evidence/F-07/session-replay.json): the sanitized replay summary showing the token read and the HTTP 200 response after client-side clearing.
 - [xss-session-chain.png](../week3/evidence/F-07/xss-session-chain.png): a summary image of the chain, not a raw capture.
 - `week2/payload-log.csv`, row W2-002: the test category, baseline, and observed result.
@@ -31,7 +32,7 @@ The token value appears in no evidence file.
 
 ## Impact
 
-An attacker who persuades a logged-in user to open a crafted search URL can run script in the application origin. The local proof shows the script can read the bearer token, and that the same token still authenticates after the browser's local storage and cookie are cleared. No token exfiltration was attempted. The replay only returned the synthetic account's email field, and the configured six-hour token expiry was not waited out. The finding belongs to the deliberately vulnerable local training build, not to any public deployment.
+An attacker who persuades a logged-in user to open a crafted search URL can run script in the application origin. The sanitized test record reports that the script could read the bearer token. After the browser's local storage and cookie copies were cleared, the test harness manually resent the retained token in the Authorization and Cookie headers; the API returned the synthetic account's email field. No token exfiltration was attempted, no application logout endpoint was tested, and the source-reported six-hour expiry was not awaited. The finding belongs to the deliberately vulnerable local training build, not to any public deployment.
 
 ## Fix
 

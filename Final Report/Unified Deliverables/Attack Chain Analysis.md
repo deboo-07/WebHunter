@@ -18,7 +18,7 @@ The API returns the same synthetic account's email field
 
 | Step | Evidence | Demonstrated result | Limit |
 |---|---|---|---|
-| Search DOM XSS | `week2/evidence/F-03/dom-xss-executed.png` | A harmless marker executed in the browser. | No real victim or external delivery was involved. |
+| Search DOM XSS | `week2/evidence/F-03/dom-xss-executed.png`; `week2/evidence/input-class-validation.json` | Screenshot shows the rendered marker; sanitized test summary records marker execution and token readability. | No raw browser trace, real victim, or external delivery is included. |
 | Token readability | `week3/evidence/F-07/xss-session-chain.png` | The script could read a synthetic localStorage token. | The token value was not captured in the report or transmitted elsewhere. |
 | Replay | `week3/evidence/F-07/session-replay.json` | The previous token was accepted after browser-side clearing; HTTP 200. | The test did not wait for expiry. Authentication notes indicate the cookie was required for user identification on the tested `whoami` route. |
 

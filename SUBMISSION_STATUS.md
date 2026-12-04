@@ -30,7 +30,7 @@ Three findings have CVSS Base scores (one Critical, two Medium). F-04 remains an
 - **Public-host testing: NOT PERFORMED.** The Heroku URL was not actively tested because authorization for active testing was not verified. The repository's preview-host warning does not grant permission for the separate Heroku host.
 - **Post-fix retest: NOT PERFORMED.** No application fixes were applied. F-01 and F-02 were reproduced again on a fresh local instance on 28 November, and F-06's own-account behavior was checked again; these revalidations do not count as post-fix retesting. The three scored findings and F-04 behavior remain open in this training build.
 - CSRF was not tested with a hostile cross-site request; its outcome is undetermined. LFI was not run; RFI was not applicable to observed routes; session fixation and broad rate-limit behavior were not tested; business-logic coverage was not comprehensive.
-- Two observations were not elevated to scored findings: a stack trace on an invalid route in the local development configuration, and an authenticated user's ability to request their own password hash. Neither established meaningful cross-user impact in this run.
+- Three observations were not elevated to scored findings: a stack trace on an unsupported route in the local development configuration (F-01), an authenticated user's ability to request their own password hash (F-06), and filenames visible in the local `/ftp/` directory index (F-08). None established the scored impact of a separate finding in this run.
 
 ## Submission caveat
 

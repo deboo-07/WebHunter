@@ -10,7 +10,7 @@ Neither supplied public URL was actively tested. The findings in this package ap
 
 Three findings received CVSS v4.0 Base scores: SQL injection enables a seeded administrator login bypass (9.3 Critical); search-page DOM XSS can read a logged-in browser token (5.1 Medium); and one synthetic account can read another synthetic account's known populated basket (6.9 Medium). The profile-image feature also made a server-side request to the controlled loopback sink. No confidentiality, integrity, or availability impact was demonstrated for that behavior, so F-04 remains unscored.
 
-The team also recorded supporting observations and bounded checks. An unsupported local development route returned a stack trace (F-01); an authenticated user could explicitly request that user's own password hash (F-06); a previously issued synthetic token remained accepted after browser-side clearing in the tested request configuration (F-07); and the local `/ftp/` path displayed a directory index (F-08). These observations do not expand the scored finding count.
+The team also recorded three unscored observations: an unsupported local development route returned a stack trace (F-01); an authenticated user could explicitly request that user's own password hash (F-06); and the local `/ftp/` path displayed a directory index (F-08). F-07 is supporting replay evidence in the F-03 chain, not an additional finding. These items do not expand the scored finding count.
 
 ## Remediation and status
 

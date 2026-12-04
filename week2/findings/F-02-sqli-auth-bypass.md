@@ -5,7 +5,7 @@
 - Status: CONFIRMED in local training lab only
 - Target: OWASP Juice Shop 20.4.0-SNAPSHOT, 127.0.0.1:3000
 - Endpoint: POST /rest/user/login
-- Test dates: 2026-11-23 (original), 2026-11-28 (re-test from scratch, this file)
+- Test dates: 2026-11-23 (original), 2026-11-28 (follow-up verification from a fresh local instance)
 - Accounts: no real credentials; invalid synthetic passwords only
 - Tool: direct API requests (Python urllib, equivalent to Postman / curl). No public host tested.
 
@@ -13,7 +13,9 @@
 
 The email value in the login request changes the SQL predicate because it is interpolated directly into a query. The baseline requests returned 401. Two controlled boolean-expression attempts in the email field, with two different invalid passwords, returned 200 and authenticated as the seeded administrator account.
 
-## Root cause (verified in source, 2026-11-28)
+## Root cause (source snippet recorded 2026-11-28)
+
+The assessment notes identify this code in the app source at the time. The exact source commit was not recorded, and the application source is not included in this repository; treat the snippet as a historical source observation rather than a reproducible source pin.
 
 File: `routes/login.ts`, line 34
 
@@ -37,7 +39,7 @@ SELECT * FROM Users WHERE email = '' OR 1=1--' AND password = '...' AND deletedA
 2. Send a baseline login with `admin@juice-sh.op` and the same invalid password 1; observe HTTP 401. This shows a correct admin password is normally required. (B2, new in re-test)
 3. Send the same request with email value `' OR 1=1--` and invalid password 1; observe HTTP 200 and authentication as `admin@juice-sh.op`. (P1)
 4. Repeat with invalid password 2 (a different invalid password); observe HTTP 200 as the same administrator account. (P2)
-5. No token value was saved. Evidence is in `results-sanitized.json` in the re-test folder and in the original `../evidence/F-02/reproduction.json`.
+5. No token value was saved. The 2026-11-28 follow-up record is `../evidence/F-02/retest-2026-11-28.json`; the original reproduction record is `../evidence/F-02/reproduction.json`.
 
 Full request (sanitized):
 
@@ -69,7 +71,7 @@ An unauthenticated request established an administrator session in this delibera
 
 ## Remediation
 
-- Replace the interpolated query in `routes/login.ts:34` with a parameterized query. The project's own correct codefix uses bound parameters:
+- Replace the interpolated query in `routes/login.ts:34` with a parameterized query. The following is an illustrative bound-parameter pattern; verify its exact model names and API against the pinned application source before implementation:
   ```ts
   models.sequelize.query(`SELECT * FROM Users WHERE email = $1 AND password = $2 AND deletedAt IS NULL`,
     { bind: [req.body.email, security.hash(req.body.password)], model: models.User, plain: true })

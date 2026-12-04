@@ -1,4 +1,4 @@
-# F-07 and F-08: Session replay after client-side clearing, and directory index visibility
+# F-07 and F-08: Retained-token replay after browser-side clearing, and directory index visibility
 
 Supporting observations from the session and file-exposure checks. Neither is scored on its own: F-07 completes the F-03 XSS chain, and F-08 is an unscored supporting note. The one scored finding in this part of the work is F-03, in the Week 2 report.
 
@@ -6,7 +6,7 @@ Both tests ran against OWASP Juice Shop 20.4.0-SNAPSHOT at http://127.0.0.1:3000
 
 ---
 
-# F-07: Client-side logout does not revoke an issued token
+# F-07: A retained token remained accepted after browser-side clearing
 
 | Field | Value |
 |---|---|
@@ -17,13 +17,11 @@ Both tests ran against OWASP Juice Shop 20.4.0-SNAPSHOT at http://127.0.0.1:3000
 | Account | Synthetic account, single test session |
 | Status | Confirmed session behavior, open, not retested |
 
-## Summary
+## Summary and interpretation limits
 
-After browser session data was cleared, an already issued credential still received HTTP 200 for the same synthetic account. The report records the result without retaining the credential.
+The browser's localStorage and token cookie were cleared, but the test retained the synthetic token in memory and manually resent it in both the Authorization and Cookie headers. That request returned HTTP 200. No application logout endpoint was called, so this record does not establish logout or revocation behavior.
 
-## Root Cause
-
-Clearing the browser's copy of the token does not end the session: the issued token stayed valid on the server after localStorage and the token cookie were cleared. The app configures a six-hour token expiry, and the test did not wait it out, so how long the token stays accepted was not measured. The observed design has no server-side revocation for this path. Because the token lives in localStorage, any same-origin script can hold a copy that outlives the browser's own.
+The assessment notes cite a six-hour token expiry from the source observed at the time; the exact source commit was not recorded and the test did not wait for expiry. Because the token was available in localStorage, same-origin script could read and retain it.
 
 ## Evidence
 
@@ -33,7 +31,7 @@ Clearing the browser's copy of the token does not end the session: the issued to
 
 ## Impact
 
-This confirms the session remains usable after the browser forgets it, so a token read through F-03 keeps working after the user clears their browser. It does not by itself prove how every logout path behaves in every deployment. The test used one synthetic account, did not wait out the configured six-hour expiry, and did not test a real server-side logout endpoint. It is therefore supporting evidence for F-03 rather than a separately scored finding.
+This confirms the retained token was still accepted when manually presented after the browser's copy was cleared. A token read through F-03 could therefore be used by a test client while it remains valid. It does not prove the app's logout behavior or how every deployment handles revocation. The test used one synthetic account, did not wait out the source-reported expiry, and did not test a server-side logout endpoint. It is supporting evidence for F-03 rather than a separately scored finding.
 
 ## Fix
 
