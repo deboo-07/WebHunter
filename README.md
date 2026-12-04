@@ -24,3 +24,6 @@ Each owner should preserve the paths in the upload checklist. Shared maps and in
 ## Final deliverables
 
 The audience-facing deliverables index is in [Final Report/Unified Deliverables](Final%20Report/Unified%20Deliverables/README.md). It links to the canonical weekly records for the executive summary, full report, attack chain, CVSS worksheet, payload register, evidence index, remediation plan, and retest checklist. Environment reproducibility and other open items are explicitly recorded there; no unverified version or test result is presented as complete.
+
+- [Professional assessment summary](DEPI_Assessment_Professional.pdf) — four-page report summary.
+- [English discussion guide](WebHunter_Discussion_Guide_EN.pdf) — the 16-page meeting guide and speaking script; kept separate from the technical report.

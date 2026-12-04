@@ -43,6 +43,7 @@ F-08 documents directory index visibility as an unscored supporting observation.
 ## Deliverables in this archive
 
 - [Professional PDF assessment](DEPI_Assessment_Professional.pdf)
+- [English discussion guide and speaking script](WebHunter_Discussion_Guide_EN.pdf)
 - [Editable final report](week4/final-report.md)
 - [Week 1 contribution](week1/personal-contribution/README.md)
 - [Updated test coverage](week2/test-plan.md)

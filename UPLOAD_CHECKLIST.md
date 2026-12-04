@@ -103,6 +103,7 @@ Also upload/update the project-level files:
 - `UPLOAD_CHECKLIST.md`
 - `REPO_STRUCTURE.md`
 - `DEPI_Assessment_Professional.pdf`
+- `WebHunter_Discussion_Guide_EN.pdf` — English discussion guide and speaking script.
 
 The audience-facing Week 4 index and supporting documents are in `Final Report/Unified Deliverables/`:
 

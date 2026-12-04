@@ -19,6 +19,8 @@ This folder is the audience-facing index for the assessment. The weekly source r
 
 The root [professional PDF](../../DEPI_Assessment_Professional.pdf) is a four-page summary. The editable Markdown report is the detailed canonical report; the PDF is not a verbatim replacement.
 
+The root [English discussion guide](../../WebHunter_Discussion_Guide_EN.pdf) is a separate meeting aid with a speaking script and anticipated questions. Use the canonical report and its linked evidence for technical details.
+
 ## Assessment boundary
 
 The assessed target was the local OWASP Juice Shop 20.4.0-SNAPSHOT instance on `127.0.0.1:3000`, with synthetic accounts and a temporary controlled sink on `127.0.0.1:3001`. The supplied public URLs were not actively tested. No fixes were applied, so no post-fix retest is claimed.

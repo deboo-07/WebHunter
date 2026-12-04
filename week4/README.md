@@ -16,6 +16,7 @@ NOT RETESTED — no fix was applied to the local training build. The checklist r
 ## Links
 
 - [Final report — PDF](../DEPI_Assessment_Professional.pdf)
+- [English discussion guide — PDF](../WebHunter_Discussion_Guide_EN.pdf)
 - [Final report — Markdown](final-report.md)
 - [Executive summary](executive-summary.md)
 - [Attack chain and evidence table](attack-chain.md)

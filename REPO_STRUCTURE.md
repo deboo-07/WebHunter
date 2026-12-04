@@ -12,6 +12,7 @@ This is the current layout of the consolidated four-week assessment pack. The li
 ├── REQUIREMENTS_TRACEABILITY.md
 ├── OPEN_ITEMS.md
 ├── DEPI_Assessment_Professional.pdf
+├── WebHunter_Discussion_Guide_EN.pdf
 ├── Final Report/Unified Deliverables/ # Reader-facing index and concise reports
 ├── week1/                     # رحمه — mapping, baseline, and setup
 │   └── personal-contribution/
