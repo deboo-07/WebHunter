@@ -1,6 +1,6 @@
 # Upload Checklist by Team Member
 
-Use these paths when uploading. Preserve the folder structure and filenames. The four Week 2/3 leads contribute to shared matrices, but دبيان uploads one merged copy of each shared file to avoid conflicting versions.
+This is the consolidated repository path index for the six-person work plan. The listed project files are already present in this branch. Preserve these canonical paths when making follow-up edits; integrate shared Week 2/3 records once rather than creating duplicate copies.
 
 ## رحمه — Week 1
 
@@ -104,13 +104,19 @@ Also upload/update the project-level files:
 - `REPO_STRUCTURE.md`
 - `DEPI_Assessment_Professional.pdf`
 
-For the initial repository scaffold, add these folder markers so the four week folders exist before the owners upload their work:
+The audience-facing Week 4 index and supporting documents are in `Final Report/Unified Deliverables/`:
 
-- `week1/.gitkeep`
-- `week2/.gitkeep`
-- `week3/.gitkeep`
-- `week4/.gitkeep`
+- `Final Report/Unified Deliverables/README.md`
+- `Final Report/Unified Deliverables/Executive Summary.md`
+- `Final Report/Unified Deliverables/Unified Pentest Report.md`
+- `Final Report/Unified Deliverables/Attack Chain Analysis.md`
+- `Final Report/Unified Deliverables/CVSS Scores.md`
+- `Final Report/Unified Deliverables/Payloads and Test Register.md`
+- `Final Report/Unified Deliverables/Evidence Index.md`
+- `Final Report/Unified Deliverables/Remediation Plan.md`
+- `Final Report/Unified Deliverables/Retest Checklist.md`
+- `Final Report/Unified Deliverables/environment-verification.md`
 
-Merge and upload the final copies of all shared Week 2/3 files listed above after receiving the four leads' contributions. Keep the reusable templates at their existing paths: `week2/local-lab-setup.md`, `week2/finding-template.md`, `week3/api-finding-template.md`, and `week3/bola-poc-template.md`.
+Keep the reusable templates at their existing paths: `week2/local-lab-setup.md`, `week2/finding-template.md`, `week3/api-finding-template.md`, and `week3/bola-poc-template.md`.
 
-The included PDF is `DEPI_Assessment_Professional.pdf` in the repository root. There is no `week4/final-report.pdf` in the current pack.
+The root PDF is a four-page summary, not a verbatim export of `week4/final-report.md`. The detailed Markdown report is canonical. There is no `week4/final-report.pdf` in the current pack.

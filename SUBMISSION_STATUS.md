@@ -29,7 +29,7 @@ Three findings have CVSS Base scores (one Critical, two Medium). F-04 remains an
 - **Burp native project: PENDING.** Burp Suite Community was used as the available edition; it does not save disk-based project files. No `.burp` file has been fabricated. See `week1/BURP_PROJECT_STATUS.md`.
 - **Public-host testing: NOT PERFORMED.** The Heroku URL was not actively tested because authorization for active testing was not verified. The repository's preview-host warning does not grant permission for the separate Heroku host.
 - **Post-fix retest: NOT PERFORMED.** No application fixes were applied. F-01 and F-02 were reproduced again on a fresh local instance on 28 November, and F-06's own-account behavior was checked again; these revalidations do not count as post-fix retesting. The three scored findings and F-04 behavior remain open in this training build.
-- CSRF, LFI, RFI, session fixation, broad rate-limit behavior, and business-logic edge cases are marked not run or inconclusive in the test matrix.
+- CSRF was not tested with a hostile cross-site request; its outcome is undetermined. LFI was not run; RFI was not applicable to observed routes; session fixation and broad rate-limit behavior were not tested; business-logic coverage was not comprehensive.
 - Two observations were not elevated to scored findings: a stack trace on an invalid route in the local development configuration, and an authenticated user's ability to request their own password hash. Neither established meaningful cross-user impact in this run.
 
 ## Submission caveat
@@ -47,6 +47,6 @@ F-08 documents directory index visibility as an unscored supporting observation.
 - [Week 1 contribution](week1/personal-contribution/README.md)
 - [Updated test coverage](week2/test-plan.md)
 
-CSRF remains inconclusive and login rate-limit coverage remains incomplete. Native Burp project and post-fix retest remain pending.
+CSRF remains untested and login rate-limit coverage remains incomplete. The native Burp project and post-fix retest remain pending.
 
 See [Open items and acceptance criteria](OPEN_ITEMS.md).

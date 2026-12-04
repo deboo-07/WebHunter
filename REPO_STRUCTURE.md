@@ -1,6 +1,6 @@
 # Repository Structure
 
-This is the target layout after all team members upload their assigned files. The initial repository setup contains the root planning files and week-folder placeholders; each owner fills their folder using the upload checklist.
+This is the current layout of the consolidated four-week assessment pack. The listed weekly files and evidence are already present in this repository; the ownership notes below describe the team's planned contributions and do not independently verify who authored each historical file.
 
 ```text
 /
@@ -12,14 +12,16 @@ This is the target layout after all team members upload their assigned files. Th
 ├── REQUIREMENTS_TRACEABILITY.md
 ├── OPEN_ITEMS.md
 ├── DEPI_Assessment_Professional.pdf
-├── week1/                     # رحمه — mapping and setup
+├── Final Report/Unified Deliverables/ # Reader-facing index and concise reports
+├── week1/                     # رحمه — mapping, baseline, and setup
+│   └── personal-contribution/
 ├── week2/                     # إيمان, أحمد, حمد, همام — input tests
 │   ├── findings/
-│   └── evidence/
+│   └── evidence/<finding-id>/
 ├── week3/                     # same four — auth, API, and access control
 │   ├── api-collection/
 │   ├── findings/
-│   └── evidence/
+│   └── evidence/<finding-id>/
 └── week4/                     # دبيان — reporting and handoff
     ├── findings/
     └── evidence/
@@ -31,7 +33,7 @@ This is the target layout after all team members upload their assigned files. Th
 - **Weeks 2 and 3:** إيمان owns F-02 SQL injection; أحمد owns F-03 XSS and its F-07 session chain; حمد owns F-04 SSRF; همام owns F-05 BOLA. Each person contributes during both weeks.
 - **Week 4:** دبيان integrates the finding handoffs into the report, remediation plan, retest checklist, traceability, and final package.
 
-The folder and file assignments are listed in [UPLOAD_CHECKLIST.md](UPLOAD_CHECKLIST.md).
+The folder and file assignments are listed in [UPLOAD_CHECKLIST.md](UPLOAD_CHECKLIST.md). The audience-facing report index is [Final Report/Unified Deliverables/README.md](Final%20Report/Unified%20Deliverables/README.md).
 
 ## Integration rule
 
